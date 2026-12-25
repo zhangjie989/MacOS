@@ -51,7 +51,7 @@ jobs:
           softwareupdate --fetch-full-installer --full-installer-version ${{ env.installer_version }}
 
       # Generate Installer
-      - if: github.event.inputs.file == 'dmg'
+      - if: github.event.inputs.file == 'DMG'
         name: Generate macOS DMG Installer
         run: |
           sudo hdiutil create -o /tmp/'${{ env.installer_name }}' -size 16384m -volname '${{ env.installer_name }}' -layout SPUD -fs HFS+J
@@ -61,7 +61,7 @@ jobs:
           hdiutil eject -force /Volumes/'Install macOS ${{ env.installer_name }}'
           sudo mv /tmp/'${{ env.installer_name }}'.dmg ~/Desktop/'${{ env.installer_name }}'.dmg
 
-      - if: github.event.inputs.file == 'iso'
+      - if: github.event.inputs.file == 'ISO'
         name: Generate macOS ISO Installer
         run: |
           sudo hdiutil create -o /tmp/'${{ env.installer_name }}' -size 16384m -volname '${{ env.installer_name }}' -layout SPUD -fs HFS+J
@@ -75,7 +75,7 @@ jobs:
           mv -v ~/Desktop/'${{ env.installer_name }}'.cdr ~/Desktop/'${{ env.installer_name }}'.iso
           sudo rm -fv /tmp/'${{ env.installer_name }}'.dmg
 
-      - if: github.event.inputs.file == 'zip'
+      - if: github.event.inputs.file == 'ZIP'
         name: Generate macOS ZIP Installer
         run: |
           cd /Applications
